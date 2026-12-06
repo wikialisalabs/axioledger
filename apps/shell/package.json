@@ -1,0 +1,33 @@
+{
+  "name": "@wikialisalabs/os-shell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "wikialisalabs OS desktop shell and app launcher for axioledger.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wikialisalabs/axioledger.git",
+    "directory": "apps/shell"
+  },
+  "homepage": "https://github.com/wikialisalabs/axioledger/tree/master/apps/shell",
+  "maintainer": "@thuhuong",
+  "scripts": {
+    "dev": "pnpm --filter @axioledger/axio-design-system build && next dev --port 3021",
+    "build": "next build",
+    "start": "next start --port 3021",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "clean": "rm -rf .next"
+  },
+  "dependencies": {
+    "@axioledger/axio-design-system": "workspace:*",
+    "next": "15.1.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.5.4"
+  }
+}

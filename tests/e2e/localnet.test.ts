@@ -11,10 +11,10 @@
  *   7. Vote casting → quadratic weight calculation
  *
  * Prerequisites:
- *   bash scripts/localnet-setup.sh   (boots Anvil + deploys contracts)
+ *   pnpm localnet   (boots Anvil + deploys contracts)
  *
  * Run:
- *   pnpm --filter axioledger test:e2e
+ *   pnpm test:e2e
  *   # or directly:
  *   pnpm test:e2e -- --runTestsByPath tests/e2e/localnet.test.ts
  */

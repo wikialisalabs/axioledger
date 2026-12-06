@@ -1,0 +1,82 @@
+name: Security and Project Policy
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: security-policy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}
+          head: ${{ github.event.pull_request.head.sha || github.sha }}
+          extra_args: --only-verified
+
+  dependency-and-policy:
+    name: Dependency audit and repository policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install locked workspace without lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN || 'dummy' }}
+
+      - name: Audit dependency advisories
+        run: pnpm audit --audit-level=high
+
+      - name: Verify repository and contribution policy metadata
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const root = require('./package.json');
+          const designSystem = require('./design-system/package.json');
+          const requiredFiles = [
+            'CONTRIBUTING.md',
+            'CONTRIBUTING-FORK.md',
+            'SECURITY.md',
+            'THIRD-PARTY-LICENSES.md',
+            '.github/CODEOWNERS',
+          ];
+          const expectedRepo = 'https://github.com/wikialisalabs/axioledger.git';
+          if (root.repository?.url !== expectedRepo) {
+            throw new Error(`Root repository must be ${expectedRepo}`);
+          }
+          if (designSystem.repository?.url !== expectedRepo) {
+            throw new Error(`Design system repository must be ${expectedRepo}`);
+          }
+          if (root.license !== 'BSL-1.1' || designSystem.license !== 'MIT') {
+            throw new Error('Root and design-system license metadata does not match project policy');
+          }
+          for (const file of requiredFiles) {
+            if (!fs.existsSync(file)) throw new Error(`Required policy file is missing: ${file}`);
+          }
+          console.log('Repository identity, package licenses and contribution policy files are consistent.');
+          NODE

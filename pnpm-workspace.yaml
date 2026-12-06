@@ -8,4 +8,6 @@ packages:
   - "core-nodes/*"
   - "services/*"
   - "smart-contracts/*"
+  - "programs/*"
   - "tooling/deploy/npm"
+  - "tooling/deploy/npm/*"

@@ -248,7 +248,8 @@ pnpm prep:icons
 
 ### CI/CD Pipeline (GitHub Actions)
 
-`axio-ds-validate` job trong `.github/workflows/ci.yml` kiểm tra:
+Workspace CI chạy package này trong các đồ thị Turbo `lint`, `typecheck`, `test`
+và `build`. Token/component checks có thể chạy cục bộ bằng các script bên dưới:
 
 | Bước | Kiểm tra | FAIL nếu |
 |---|---|---|
@@ -262,7 +263,8 @@ pnpm prep:icons
 | 8 | **Hardcoded colour guard** | Component source chứa `#RRGGBB` hoặc `rgba()` |
 | 9 | Token pipeline freshness | `variables.css` không khớp với JSON source |
 
-> **Bước 8 & 9** hiện chạy với `|| true` (warn-only). Sau khi codebase sạch, xóa `|| true` để FAIL cứng PR.
+> CI không được coi các bước kiểm tra token là pass khi lệnh thất bại. Hãy chạy
+> token freshness và hardcoded-colour checks trước khi gửi thay đổi token/UI.
 
 ---
 

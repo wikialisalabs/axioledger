@@ -4,7 +4,7 @@
   "private": true,
   "description": "AXQ DAO Governance UI \u2014 quadratic voting + treasury dashboard",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3001",
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "lint": "next lint || true",

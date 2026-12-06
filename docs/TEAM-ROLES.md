@@ -139,8 +139,9 @@ remain in place; see [`.github/CODEOWNERS`](../.github/CODEOWNERS).
 | Performance | RSC (React Server Components), `next/image`, bundle analysis, `@next/bundle-analyzer` |
 
 **Quy tắc:**
-- Tất cả UI components phải import từ `@axioledger/ui-runtime` — **không** import `react` trực tiếp.
-- Design tokens phải dùng từ `design-system/tokens/` qua `@axioledger/css`.
+- UI AXIOLEDGER mới dùng component và token từ `@axioledger/axio-design-system`.
+- `packages/ui-kit/` là UI AXVN legacy; không thay thế/xóa trước khi migrate consumers.
+- `packages/css/` chỉ là CSS helper, không phải nguồn chuẩn token.
 
 ---
 

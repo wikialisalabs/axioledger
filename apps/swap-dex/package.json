@@ -4,9 +4,9 @@
   "private": true,
   "description": "[swap.${BRAND_DOMAIN}] AMM DEX & Cross-chain Liquidity Router — AXVN Global Ventures Pte. Ltd.",
   "scripts": {
-    "dev": "next dev -p 3004",
+    "dev": "next dev -p 3007",
     "build": "next build",
-    "start": "next start -p 3004",
+    "start": "next start -p 3007",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
   },

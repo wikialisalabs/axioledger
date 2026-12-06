@@ -3,9 +3,10 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * AXIOLEDGER — Playwright E2E Configuration
  *
- * Tests two apps:
+ * Tests the wallet, governance UI and Shell:
  *   axiopass-wallet   → http://localhost:3000
  *   axq-governance-ui → http://localhost:3001
+ *   wikialisalabs OS  → http://localhost:3021
  *
  * Strategy: NO MetaMask extension, NO Synpress.
  * We inject a deterministic window.ethereum mock + WebAuthn stub
@@ -13,9 +14,9 @@ import { defineConfig, devices } from '@playwright/test';
  * any browser extension or real hardware authenticator.
  *
  * Prerequisites:
- *   bash scripts/localnet-setup.sh   (Anvil + contracts)
- *   pnpm --filter axiopass-wallet dev --port 3000
- *   pnpm --filter axq-governance-ui dev --port 3001
+ *   pnpm localnet   (Anvil + contracts)
+ *   pnpm --filter axiopass-wallet dev
+ *   pnpm --filter axq-governance-ui dev
  *
  * Run:
  *   pnpm test:e2e:pw              (headless, all projects)
@@ -37,7 +38,7 @@ export default defineConfig({
   ],
 
   use: {
-    // Both apps run on localhost in CI via `pnpm dev`
+    // Test projects use their app-specific base URLs.
     baseURL:     'http://localhost:3000',
     trace:       'on-first-retry',
     screenshot:  'only-on-failure',
@@ -67,6 +68,14 @@ export default defineConfig({
       },
       testMatch: '**/axq-governance-ui.spec.ts',
     },
+    {
+      name: 'shell',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://localhost:3021',
+      },
+      testMatch: '**/os-shell.spec.ts',
+    },
     // Mobile viewport — wallet is PWA
     {
       name: 'wallet-mobile',
@@ -88,10 +97,17 @@ export default defineConfig({
       stderr:               'pipe',
     },
     {
-      command:              'pnpm --filter axq-governance-ui dev --port 3001',
+      command:              'pnpm --filter axq-governance-ui dev',
       url:                  'http://localhost:3001',
       reuseExistingServer:  !process.env.CI,
       timeout:              60_000,
+      stderr:               'pipe',
+    },
+    {
+      command:              'pnpm --filter @wikialisalabs/os-shell dev',
+      url:                  'http://localhost:3021',
+      reuseExistingServer:  !process.env.CI,
+      timeout:              120_000,
       stderr:               'pipe',
     },
   ],

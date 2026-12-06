@@ -4,7 +4,7 @@
   "private": true,
   "description": "KPX DEX Frontend \u2014 gasless token swaps via KPXRouterGateway",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3004",
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "lint": "next lint || true",

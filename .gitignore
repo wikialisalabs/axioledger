@@ -6,6 +6,9 @@ out/
 coverage/
 artifacts/
 cache/
+/test-results/
+/playwright-report/
+/tests/e2e/playwright/reports/
 .env
 .env.*
 !.env.example

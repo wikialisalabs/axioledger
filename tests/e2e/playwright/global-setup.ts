@@ -31,7 +31,7 @@ export default async function globalSetup() {
   } catch {
     throw new Error(
       `[Playwright] ✗ Anvil not reachable at ${RPC_URL}\n` +
-      `  → Run: bash scripts/localnet-setup.sh`
+      `  → Run: pnpm localnet`
     );
   }
 
@@ -45,7 +45,7 @@ export default async function globalSetup() {
   } catch {
     throw new Error(
       `[Playwright] ✗ AXQToken not deployed at ${AXQ_TOKEN}\n` +
-      `  → Run: bash scripts/localnet-setup.sh`
+      `  → Run: pnpm localnet`
     );
   }
 
@@ -61,7 +61,7 @@ export default async function globalSetup() {
   if (balance === 0n) {
     throw new Error(
       `[Playwright] ✗ TEST_USER has 0 AXQ — localnet seed incomplete\n` +
-      `  → Run: bash scripts/localnet-setup.sh`
+      `  → Run: pnpm localnet`
     );
   }
   console.log(`[Playwright] ✓ TEST_USER balance: ${Number(balance) / 1e18} AXQ`);

@@ -86,6 +86,7 @@ axioledger/                                        (repository root)
 │  ╠══════════════════════════════════════════════════════════╣
 │  ║                                                          ║
 ├──║── apps/                                                   ║
+│  ║   ├── shell/               wikialisalabs OS launcher     ║
 │  ║   ├── app-web/              Mobile-first PWA (main)     ║
 │  ║   ├── axiopass-wallet/      Passkey smart wallet (PWA)  ║
 │  ║   ├── axq-governance-ui/    DAO voting + treasury       ║
@@ -329,6 +330,17 @@ pnpm test
 pnpm test:e2e        # Jest E2E (tests/e2e/)
 pnpm test:e2e:pw     # Playwright
 ```
+
+### wikialisalabs OS shell
+
+```bash
+pnpm --filter @wikialisalabs/os-shell dev
+# → http://localhost:3021
+```
+
+The shell launches all userland apps and exposes the configured RPC, API gateway
+and node health states. See [apps/shell/README.md](./apps/shell/README.md) for
+endpoint and app URL settings.
 
 ### Localnet
 
