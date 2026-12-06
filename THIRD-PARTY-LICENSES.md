@@ -1,6 +1,7 @@
 # Third-Party Licenses — AXIOLEDGER Monorepo
 
 This document lists all third-party software included in or used by the AXIOLEDGER monorepo, along with their respective licenses.
+Canonical project repository: https://github.com/wikialisalabs/axioledger
 
 ---
 
@@ -105,4 +106,4 @@ The `packages/swift-bridge/` module integrates with the **SWIFT Security SDK** (
 
 ---
 
-*Generated: 2026-09-03 — AXIOLEDGER Core Engineering*
+*Generated: 2026-09-03 — Maintainer: `@thuhuong` · Repository: `wikialisalabs/axioledger`*

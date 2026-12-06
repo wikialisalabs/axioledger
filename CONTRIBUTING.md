@@ -221,14 +221,14 @@ Xem đầy đủ trong [`docs/TEAM-ROLES.md`](./docs/TEAM-ROLES.md). Tóm tắt:
 
 | Loại thay đổi | Reviewers bắt buộc | SLA |
 |---|---|---|
-| Breaking change `libraries/*` | `@wikialisa` + `@kernel-team` | 5 ngày làm việc |
-| `smart-contracts/` hoặc `programs/` | `@wikialisa` + `@contract-auditor` | 3 ngày làm việc |
-| Security-sensitive (`axiopass-wallet`, SWIFT PII) | `@wikialisa` + `@security-lead` | 2 ngày làm việc |
-| `.github/workflows/` | `@wikialisa` + `@security-lead` | 1 ngày làm việc |
-| Feature thường trong `apps/` | `@wikialisa` + vertical lead | 1 ngày làm việc |
-| Hotfix `fix/*` | `@wikialisa` | 4 giờ |
+| Breaking change `libraries/*` | `@wikialisa`, `@thuhuong` + `@kernel-team` | 5 ngày làm việc |
+| `smart-contracts/` hoặc `programs/` | `@wikialisa`, `@thuhuong` + `@contract-auditor` | 3 ngày làm việc |
+| Security-sensitive (`axiopass-wallet`, SWIFT PII) | `@wikialisa`, `@thuhuong` + `@security-lead` | 2 ngày làm việc |
+| `.github/workflows/` | `@wikialisa`, `@thuhuong` + `@security-lead` | 1 ngày làm việc |
+| Feature thường trong `apps/` | `@wikialisa`, `@thuhuong` + vertical lead | 1 ngày làm việc |
+| Hotfix `fix/*` | `@wikialisa`, `@thuhuong` | 4 giờ |
 
-Xem [`CODEOWNERS`](./CODEOWNERS) để biết chính xác ai phải approve từng path.
+Xem [`.github/CODEOWNERS`](./.github/CODEOWNERS) để biết chính xác ai phải approve từng path.
 
 ---
 

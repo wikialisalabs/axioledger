@@ -27,6 +27,7 @@
 
 ## Reviewer cần thiết (theo CODEOWNERS)
 - [ ] @wikialisa — Lead Engineer (bắt buộc mọi PR)
+- [ ] @thuhuong — Repository Maintainer
 - [ ] @security-lead — bắt buộc nếu thay đổi `vrq/`, `keys/`, `config/`, `.github/workflows/`
 - [ ] @contract-auditor — bắt buộc nếu thay đổi `smart-contracts/`
 - [ ] @sysadmin-lead — bắt buộc nếu thay đổi `swift-server/`

@@ -10,6 +10,9 @@ Tài liệu này định nghĩa cấu trúc nhóm kỹ thuật, vai trò, bộ k
 
 ## Sơ đồ tổ chức kỹ thuật
 
+Repository maintainer: `@thuhuong`. Existing lead and domain reviewer assignments
+remain in place; see [`.github/CODEOWNERS`](../.github/CODEOWNERS).
+
 ```
                         ┌────────────────────────┐
                         │   LEAD ARCHITECT        │

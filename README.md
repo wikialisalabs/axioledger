@@ -183,24 +183,24 @@ axioledger/                                        (repository root)
    └──────────────────────────────────────────────────────────┘
 ```
 
-   ### Financial operating system responsibilities
+### Financial operating system responsibilities
 
-   The six numbered layers above describe code and dependency boundaries. The OS
-   analogy below is a second view of those same directories, not a new dependency
-   rule:
+The six numbered layers above describe code and dependency boundaries. The OS
+analogy below is a second view of those same directories, not a new dependency
+rule:
 
-   | OS layer | axioledger directories | Responsibility |
-   |---|---|---|
-   | **Hardware & network** | `core-nodes/`, `smart-contracts/`, `programs/` | Validator/sequencer and EVM/Solana execution provide ledger state and consensus. |
-   | **Kernel & system calls** | `libraries/`, `packages/` | Shared runtimes, SDKs and interop APIs standardize access to chain, identity and financial resources. |
-   | **System services & daemons** | `services/`, `infra/`, `tooling/` | Gateways, connectors, indexers, operational infrastructure and deployment tools run and maintain services. |
-   | **Desktop, shell & userland** | `design-system/`, `apps/` | The design system supplies shared UI tokens/components; apps provide wallet, governance, explorer and other user-facing experiences. |
+| OS layer | axioledger directories | Responsibility |
+|---|---|---|
+| **Hardware & network** | `core-nodes/`, `smart-contracts/`, `programs/` | Validator/sequencer and EVM/Solana execution provide ledger state and consensus. |
+| **Kernel & system calls** | `libraries/`, `packages/` | Shared runtimes, SDKs and interop APIs standardize access to chain, identity and financial resources. |
+| **System services & daemons** | `services/`, `infra/`, `tooling/` | Gateways, connectors, indexers, operational infrastructure and deployment tools run and maintain services. |
+| **Desktop, shell & userland** | `design-system/`, `apps/` | The design system supplies shared UI tokens/components; apps provide wallet, governance, explorer and other user-facing experiences. |
 
-   `design-system/` is the canonical source for shared UI tokens and components.
-   `packages/css/` remains a CSS utility package, while `packages/ui-kit/` is a
-   legacy AXVN UI library whose consumers should migrate before it is retired.
-   `infra/core/sdk/` is a separately managed npm workspace, not part of the root
-   pnpm workspace.
+`design-system/` is the canonical source for shared UI tokens and components.
+`packages/css/` remains a CSS utility package, while `packages/ui-kit/` is a
+legacy AXVN UI library whose consumers should migrate before it is retired.
+`infra/core/sdk/` is a separately managed npm workspace, not part of the root
+pnpm workspace.
 
 ### Directory and document boundaries
 
@@ -227,8 +227,8 @@ Root-level documents have different authority:
 |---|---|
 | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` | Maintained project and contribution guidance |
 | `ADVISOR-REPORT.md`, `AUDIT-REPORT.md`, `PROGRESS-REPORT.md` | Historical reports dated 2026-09-03; snapshots, not live project status |
-| `IDENTITY-DECLARATION.md`, `identity-declaration.json` | Paired human-readable and machine-readable identity declarations; not runtime configuration |
-| `CONTRIBUTING-FORK.md` | Fork-specific contribution notes; verify upstream and branch names before following |
+| `IDENTITY-DECLARATION.md`, `identity-declaration.json` | Paired human-readable and machine-readable identity declarations; changing signed JSON requires an authorized re-signing |
+| `CONTRIBUTING-FORK.md` | Contribution workflow for personal and organization forks |
 | `promd.md`, `.bobignore` | Agent/tool-specific prompt and ignore configuration; not canonical architecture documentation |
 
 Use the maintained project guidance and current workspace manifests/configuration for
@@ -237,6 +237,11 @@ operational instructions. Historical reports and declarations do not override th
 ---
 
 ## 🏛️ 5-Organisation Governance
+
+The canonical GitHub repository is `wikialisalabs/axioledger`. The organizations
+below describe protocol pillars, not the repository-hosting organization.
+Repository maintainer: `@thuhuong`. The signed identity declaration is retained
+as-is and remains the source for its existing legal authorship claims.
 
 | Org | Pillar | Token | Scope |
 |---|---|---|---|
