@@ -3,7 +3,7 @@
  * Supply Chain Scanner — npm/DApp audit 24/7
  *
  * AXIOLEDGER Genesis Pact Edition
- * https://github.com/axioledger/axioledger
+ * https://github.com/wikialisalabs/axioledger
  */
 
 export const VERSION = "0.1.0";

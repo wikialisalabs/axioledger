@@ -28,7 +28,7 @@ Tất cả contributors phải tuân thủ [Code of Conduct](./CODE_OF_CONDUCT.m
 
 ```bash
 # 1. Fork & clone
-git clone https://github.com/wikialisa/axioledger.git
+git clone https://github.com/wikialisalabs/axioledger.git
 cd axioledger
 
 # 2. Install dependencies (frozen lockfile)

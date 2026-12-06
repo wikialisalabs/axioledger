@@ -1,20 +1,20 @@
-# Contributing from the Wikialisa Fork
+# Contributing from a Fork
 
-> **Scope:** This guide explains how to work within the `wikialisa/axioledger` fork
-> and open Pull Requests back to the upstream `axioledger/axioledger` repository.
+> **Scope:** `wikialisalabs/axioledger` is the canonical project repository. This
+> guide explains how to contribute from a personal or organization fork.
 
 ---
 
 ## Overview
 
 ```
-axioledger/axioledger  ←── Pull Request ───  wikialisa/axioledger
-       (upstream)                                    (fork)
+wikialisalabs/axioledger  ←── Pull Request ───  YOUR-ACCOUNT/axioledger
+        (upstream)                                     (fork)
 ```
 
-Changes developed in the fork can be contributed upstream via a Pull Request.
-The `apps/website/` workspace is maintained by the fork and is also a candidate
-for upstreaming once it has been reviewed.
+Changes developed in a fork can be contributed to `wikialisalabs/axioledger`
+via a Pull Request. Do not treat fork-only changes as canonical until reviewed
+and merged upstream.
 
 ---
 
@@ -38,14 +38,14 @@ npm install -g pnpm@9
 ### 1 — Clone the fork
 
 ```bash
-git clone https://github.com/wikialisa/axioledger.git
+git clone https://github.com/YOUR-ACCOUNT/axioledger.git
 cd axioledger
 ```
 
-### 2 — Add the upstream remote
+### 2 — Add the canonical upstream remote
 
 ```bash
-git remote add upstream https://github.com/axioledger/axioledger.git
+git remote add upstream https://github.com/wikialisalabs/axioledger.git
 git fetch upstream
 ```
 
@@ -53,10 +53,10 @@ Verify remotes:
 
 ```bash
 git remote -v
-# origin    https://github.com/wikialisa/axioledger.git (fetch)
-# origin    https://github.com/wikialisa/axioledger.git (push)
-# upstream  https://github.com/axioledger/axioledger.git (fetch)
-# upstream  https://github.com/axioledger/axioledger.git (push)
+# origin    https://github.com/YOUR-ACCOUNT/axioledger.git (fetch)
+# origin    https://github.com/YOUR-ACCOUNT/axioledger.git (push)
+# upstream  https://github.com/wikialisalabs/axioledger.git (fetch)
+# upstream  https://github.com/wikialisalabs/axioledger.git (push)
 ```
 
 ### 3 — Install dependencies
@@ -163,10 +163,10 @@ git push origin feat/website-my-change --force-with-lease
    git push origin feat/website-my-change
    ```
 
-2. Go to **https://github.com/wikialisa/axioledger** on GitHub.
+2. Go to **https://github.com/wikialisalabs/axioledger** on GitHub.
 
 3. Click **"Contribute" → "Open pull request"** — GitHub will automatically
-   suggest opening a PR against `axioledger/axioledger:main`.
+   suggest opening a PR against `wikialisalabs/axioledger:main`.
 
 4. Fill in the PR template:
    - **Title**: `feat(website): <short description>`
@@ -180,19 +180,18 @@ git push origin feat/website-my-change --force-with-lease
 
 ## Enabling GitHub Pages for the Fork
 
-To preview the website at `https://wikialisa.github.io/axioledger/`:
+To preview the website at the Pages URL configured for your fork:
 
-1. Go to **https://github.com/wikialisa/axioledger/settings/pages**
+1. Go to **https://github.com/YOUR-ACCOUNT/axioledger/settings/pages**
 2. Under **Source**, select **GitHub Actions**
 3. Push any change to `apps/website/**` on `main`, or manually trigger
    the workflow at **Actions → "Deploy Website to GitHub Pages" → Run workflow**
 
 The workflow file is at [`.github/workflows/pages-website.yml`](./.github/workflows/pages-website.yml).
 
-> **Important:** `https://wikialisa.github.io/axioledger/` is the correct URL
-> for this fork's GitHub Pages. Publishing at `axioledger.github.io` requires
-> direct access to the `axioledger` GitHub organisation's Pages configuration
-> and a repository named `axioledger.github.io` — this cannot be done from a fork.
+> GitHub Pages URLs depend on the fork owner's account and repository settings.
+> Use the URL shown in that fork's Pages settings; it is not necessarily the
+> canonical project's URL.
 
 ---
 
@@ -211,6 +210,6 @@ The workflow file is at [`.github/workflows/pages-website.yml`](./.github/workfl
 
 ## Questions
 
-Open an issue on the fork: **https://github.com/wikialisa/axioledger/issues**
+Open an issue on the canonical repository: **https://github.com/wikialisalabs/axioledger/issues**
 
-For upstream questions, use: **https://github.com/axioledger/axioledger/issues**
+For fork-specific problems, open an issue in your own fork.

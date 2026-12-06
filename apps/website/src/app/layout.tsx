@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   },
   description:
     'AXIOLEDGER is a high-performance, privacy-preserving, multi-chain financial operating system. Hub & 4 Pillars — ZK-OBFT consensus, 600K+ TPS, DAO governance.',
-  metadataBase: new URL('https://wikialisa.github.io/axioledger'),
+  metadataBase: new URL('https://wikialisalabs.github.io/axioledger'),
   openGraph: {
     type: 'website',
     siteName: 'AXIOLEDGER',

@@ -7,12 +7,14 @@ Managed with [Turborepo](https://turbo.build) + [pnpm workspaces](https://pnpm.i
 
 ---
 
-## 📐 Architecture: 6-Layer Monorepo
+## 📐 Architecture: Financial OS and 6-Layer Monorepo
 
-The repository follows a **strict top-down dependency graph**. Higher layers may depend on lower ones; the reverse is never permitted.
+The intended dependency direction is top-down: applications may use shared packages,
+but shared packages must not depend on apps. Packages may depend on other shared
+packages; services and on-chain projects are separate deployable areas.
 
 ```
-axioledger-monorepo/                              (~500k LOC)
+axioledger/                                        (repository root)
 │
 │  ╔══════════════════════════════════════════════════════════╗
 │  ║  LAYER 0 — KERNEL  (libraries/)                         ║
@@ -40,9 +42,8 @@ axioledger-monorepo/                              (~500k LOC)
 │  ║   ├── backend/         server-runtime + validation      ║
 │  ║   ├── cli/             cli-engine + core  [bin: axq]    ║
 │  ║   ├── docs/            frontend + cli-engine            ║
-│  ║   ├── css/             frontend (design tokens)         ║
+│  ║   ├── css/             CSS helpers (not token authority) ║
 │  ║   ├── testing/         core + server-runtime            ║
-│  ║   ├── coverage/        cli-engine (quality gates)       ║
 │  ║   ├── mobile/          ui-runtime + network             ║
 │  ║   ├── frameworks/      core + validation (plugin sys)   ║
 │  ║   ├── iot/             network + validation (MQTT)      ║
@@ -60,20 +61,21 @@ axioledger-monorepo/                              (~500k LOC)
 │  ║       ├── sdk-internal/    Internal builders + events   ║
 │  ║       ├── merchant-sdk/    Payment gateway SDK          ║
 │  ║       ├── core-sdk/        Solana + EVM Web3 wrapper    ║
-│  ║       ├── ui-kit/          Design system components     ║
+│  ║       ├── ui-kit/          Legacy AXVN UI compatibility ║
 │  ║       ├── types/           Shared TS interfaces         ║
 │  ║       ├── config/          RPC endpoints + IDs          ║
 │  ║       ├── db/              Database adapters            ║
-│  ║       └── contracts/       EVM Solidity contracts       ║
+│  ║       ├── swift/           SWIFT SDK (legacy)            ║
+│  ║       └── contracts/       Reusable EVM contracts        ║
 │  ╚══════════════════════════════════════════════════════════╝
 │
 │  ╔══════════════════════════════════════════════════════════╗
 │  ║  LAYER 2 — DESIGN SYSTEM  (design-system/)              ║
-│  ║  Single source of truth for UI tokens, components        ║
+│  ║  Canonical AXIOLEDGER tokens and UI components           ║
 │  ╠══════════════════════════════════════════════════════════╣
 │  ║                                                          ║
 ├──║── design-system/                                         ║
-│  ║   ├── src/components/   Button · Input · Modal · Chart  ║
+│  ║   ├── src/components/   Shared AXIOLEDGER components     ║
 │  ║   ├── tokens/           colors · typography · spacing   ║
 │  ║   └── .storybook/       Interactive component docs      ║
 │  ╚══════════════════════════════════════════════════════════╝
@@ -97,7 +99,8 @@ axioledger-monorepo/                              (~500k LOC)
 │  ║   ├── swap-dex/             DEX AMM + analytics         ║
 │  ║   ├── holding-admin-portal/ Holding admin (IP, capital) ║
 │  ║   ├── sandbox-dashboard/    Developer + school sandbox  ║
-│  ║   └── digital-twin-engine/  Digital twin / AI Labs      ║
+│  ║   ├── digital-twin-engine/  Digital twin / AI Labs      ║
+│  ║   └── website/              Project website              ║
 │  ╚══════════════════════════════════════════════════════════╝
 │
 │  ╔══════════════════════════════════════════════════════════╗
@@ -163,16 +166,73 @@ axioledger-monorepo/                              (~500k LOC)
 │  └──────────────────────────────────────────────────────────┘
 │
 │  ┌──────────────────────────────────────────────────────────┐
+│  │  DOCUMENTATION  (docs/) — Specifications and archive     │
+│  ├──────────────────────────────────────────────────────────┤
+├──┤  docs/                                                   │
+│  │  └── archive/             Historical plans and reviews   │
+│  └──────────────────────────────────────────────────────────┘
+│
+│  ┌──────────────────────────────────────────────────────────┐
 │  │  INFRA  (infra/)  — Platform configuration & docs         │
 │  ├──────────────────────────────────────────────────────────┤
 └──┤  infra/                                                   │
    │  ├── core/                 API · banking · genesis · SDK │
-   │  ├── community/            Open-source ecosystem repo    │
    │  ├── asset/                Brand assets, icons, fonts    │
    │  ├── audit/                UI audit reports & screenshots│
    │  └── logs/                 Deployment / runtime logs     │
    └──────────────────────────────────────────────────────────┘
 ```
+
+   ### Financial operating system responsibilities
+
+   The six numbered layers above describe code and dependency boundaries. The OS
+   analogy below is a second view of those same directories, not a new dependency
+   rule:
+
+   | OS layer | axioledger directories | Responsibility |
+   |---|---|---|
+   | **Hardware & network** | `core-nodes/`, `smart-contracts/`, `programs/` | Validator/sequencer and EVM/Solana execution provide ledger state and consensus. |
+   | **Kernel & system calls** | `libraries/`, `packages/` | Shared runtimes, SDKs and interop APIs standardize access to chain, identity and financial resources. |
+   | **System services & daemons** | `services/`, `infra/`, `tooling/` | Gateways, connectors, indexers, operational infrastructure and deployment tools run and maintain services. |
+   | **Desktop, shell & userland** | `design-system/`, `apps/` | The design system supplies shared UI tokens/components; apps provide wallet, governance, explorer and other user-facing experiences. |
+
+   `design-system/` is the canonical source for shared UI tokens and components.
+   `packages/css/` remains a CSS utility package, while `packages/ui-kit/` is a
+   legacy AXVN UI library whose consumers should migrate before it is retired.
+   `infra/core/sdk/` is a separately managed npm workspace, not part of the root
+   pnpm workspace.
+
+### Directory and document boundaries
+
+The six numbered layers describe code dependency roles. `services/`, `core-nodes/`,
+`smart-contracts/`, and `programs/` are separate runtime/on-chain areas; `tooling/`,
+`tests/`, `infra/`, and `docs/` are support areas, not additional dependency layers.
+
+- `design-system/` (`@axioledger/axio-design-system`) is the canonical AXIOLEDGER
+  design system for shared tokens and components. `packages/css/` supplies CSS
+  helpers and is not a competing token source.
+- `packages/ui-kit/` is a separate legacy AXVN component library still imported by
+  existing apps. It is **not** a re-export of `design-system/`; migrate its consumers
+  before removing it. New AXIOLEDGER UI should use `@axioledger/axio-design-system`.
+- `packages/contracts/` contains reusable EVM contracts; `smart-contracts/` contains
+  protocol-level Foundry projects; `programs/` contains Solana/Anchor projects.
+  `packages/` is shared code (SDKs, domain and platform packages), not a home for
+  services or deployment tooling.
+- pnpm/Turbo workspaces are Node packages with `package.json`. Rust programs and
+  test directories are not pnpm workspaces; E2E suites live at `tests/e2e/`.
+
+Root-level documents have different authority:
+
+| Files | Role |
+|---|---|
+| `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` | Maintained project and contribution guidance |
+| `ADVISOR-REPORT.md`, `AUDIT-REPORT.md`, `PROGRESS-REPORT.md` | Historical reports dated 2026-09-03; snapshots, not live project status |
+| `IDENTITY-DECLARATION.md`, `identity-declaration.json` | Paired human-readable and machine-readable identity declarations; not runtime configuration |
+| `CONTRIBUTING-FORK.md` | Fork-specific contribution notes; verify upstream and branch names before following |
+| `promd.md`, `.bobignore` | Agent/tool-specific prompt and ignore configuration; not canonical architecture documentation |
+
+Use the maintained project guidance and current workspace manifests/configuration for
+operational instructions. Historical reports and declarations do not override them.
 
 ---
 
@@ -246,8 +306,8 @@ foundry (forge, cast, anvil) — https://getfoundry.sh
 ### Install
 
 ```bash
-git clone https://github.com/axioledger/axioledger-monorepo.git
-cd axioledger-monorepo
+git clone https://github.com/wikialisalabs/axioledger.git
+cd axioledger
 pnpm install
 ```
 

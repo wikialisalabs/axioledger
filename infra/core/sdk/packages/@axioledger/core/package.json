@@ -28,7 +28,7 @@
   "license": "BSL-1.1",
   "repository": {
     "type": "git",
-    "url": "https://github.com/axioledger/axioledger.git",
+    "url": "https://github.com/wikialisalabs/axioledger.git",
     "directory": "packages/@axioledger/core"
   }
 }

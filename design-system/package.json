@@ -4,14 +4,14 @@
   "description": "AXQ Design System — React component library with 3-layer token architecture, TLP namespace security, and ANS resolver integration. (Unified v6)",
   "license": "MIT",
   "author": "Axioledger Engineering <engineering@axioledger.io>",
-  "homepage": "https://github.com/axioledger/axioledger-monorepo/tree/main/design-system",
+  "homepage": "https://github.com/wikialisalabs/axioledger/tree/master/design-system",
   "repository": {
     "type": "git",
-    "url": "https://github.com/axioledger/axioledger-monorepo.git",
+    "url": "https://github.com/wikialisalabs/axioledger.git",
     "directory": "design-system"
   },
   "bugs": {
-    "url": "https://github.com/axioledger/axioledger-monorepo/issues"
+    "url": "https://github.com/wikialisalabs/axioledger/issues"
   },
   "keywords": [
     "design-system",

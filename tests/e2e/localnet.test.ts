@@ -14,16 +14,16 @@
  *   bash scripts/localnet-setup.sh   (boots Anvil + deploys contracts)
  *
  * Run:
- *   pnpm --filter axioledger-monorepo test:e2e
+ *   pnpm --filter axioledger test:e2e
  *   # or directly:
- *   npx jest e2e/localnet.test.ts --testTimeout=30000
+ *   pnpm test:e2e -- --runTestsByPath tests/e2e/localnet.test.ts
  */
 
 import { createPublicClient, createWalletClient, http, parseEther, encodeFunctionData } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { foundry } from 'viem/chains';
-import { AXQ_TOKEN_ABI, AXQ_GOVERNANCE_ABI, ANS_REGISTRY_ABI, VRQ_PASSKEY_VALIDATOR_ABI } from '../packages/evm-interop/src/abis';
-import { resolveTLP } from '../packages/axio-design-system/src/tokens';
+import { AXQ_TOKEN_ABI, AXQ_GOVERNANCE_ABI, ANS_REGISTRY_ABI, VRQ_PASSKEY_VALIDATOR_ABI } from '../../packages/evm-interop/src/abis';
+import { resolveTLP } from '../../design-system/src/tokens';
 
 // ── Test config — matches localnet-setup.sh defaults ─────────────────────────
 

@@ -18,22 +18,22 @@ import { defineConfig, devices } from '@playwright/test';
  *   pnpm --filter axq-governance-ui dev --port 3001
  *
  * Run:
- *   pnpm test:pw              (headless, all projects)
- *   pnpm test:pw --headed     (with browser window)
- *   pnpm test:pw --project=wallet
- *   pnpm test:pw --project=governance
+ *   pnpm test:e2e:pw              (headless, all projects)
+ *   pnpm test:e2e:pw --headed     (with browser window)
+ *   pnpm test:e2e:pw --project=wallet
+ *   pnpm test:e2e:pw --project=governance
  */
 
 export default defineConfig({
-  testDir:     './e2e/playwright',
+  testDir:     './tests/e2e/playwright',
   fullyParallel: false,  // wallets tests share Anvil state — run sequentially
   forbidOnly:  !!process.env.CI,
   retries:     process.env.CI ? 1 : 0,
   workers:     1,        // one worker — single Anvil node
   reporter: [
     ['list'],
-    ['html', { outputFolder: 'e2e/playwright/reports', open: 'never' }],
-    ['junit', { outputFile: 'e2e/playwright/reports/results.xml' }],
+    ['html', { outputFolder: 'tests/e2e/playwright/reports', open: 'never' }],
+    ['junit', { outputFile: 'tests/e2e/playwright/reports/results.xml' }],
   ],
 
   use: {
@@ -47,8 +47,8 @@ export default defineConfig({
   },
 
   // Global setup: verify Anvil is running before any test
-  globalSetup:  './e2e/playwright/global-setup.ts',
-  globalTeardown: './e2e/playwright/global-teardown.ts',
+  globalSetup:  './tests/e2e/playwright/global-setup.ts',
+  globalTeardown: './tests/e2e/playwright/global-teardown.ts',
 
   projects: [
     {

@@ -2,8 +2,7 @@
 #
 # Build and deploy apps/website/ to GitHub Pages.
 #
-# Published URL (fork):  https://wikialisa.github.io/axioledger/
-# Published URL (upstream, if Pages enabled):  https://axioledger.github.io/axioledger/
+# Published URL:  https://wikialisalabs.github.io/axioledger/
 #
 # Setup checklist (do this once in the GitHub repository settings):
 #   1. Settings → Pages → Source → "GitHub Actions"

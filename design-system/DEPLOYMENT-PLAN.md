@@ -1,6 +1,6 @@
 # Báo Cáo Kế Hoạch Triển Khai — AXQ Design System
 
-> **Phạm vi:** `/axioledger-monorepo/design-system/`
+> **Phạm vi:** `axioledger/design-system/`
 > **Package:** `@axioledger/axio-design-system`
 > **Phiên bản mục tiêu:** 2.0.0
 > **Ngày lập:** 2025-07

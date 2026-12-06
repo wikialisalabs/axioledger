@@ -33,7 +33,7 @@ export default function Header() {
 
         {/* CTA */}
         <a
-          href="https://github.com/axioledger/axioledger"
+          href="https://github.com/wikialisalabs/axioledger"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.ctaButton}

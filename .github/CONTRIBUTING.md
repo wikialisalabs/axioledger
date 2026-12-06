@@ -49,7 +49,7 @@ The best starting points for new contributors, in order of accessibility:
 ## Repo Map
 
 ```
-axioledger-monorepo/
+axioledger/
 ├── design-system/         ← UI tokens, components, hooks (start here)
 ├── packages/
 │   ├── dom/               ← DOM focus, blur, trap utilities
@@ -80,8 +80,8 @@ axioledger-monorepo/
 
 ```bash
 # Clone the repo
-git clone https://github.com/axioledger/axioledger-monorepo.git
-cd axioledger-monorepo
+git clone https://github.com/wikialisalabs/axioledger.git
+cd axioledger
 
 # Install dependencies (pnpm required)
 pnpm install

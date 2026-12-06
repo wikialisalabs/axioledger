@@ -854,7 +854,7 @@ Việc mua, bán, sở hữu, hoặc sử dụng token $AXQ và các token trong
 
 ### 12.5. Thay đổi Nội dung
 
-Đội ngũ phát triển AXIOLEDGER bảo lưu quyền cập nhật, sửa đổi, hoặc thay thế bất kỳ phần nào của tài liệu này mà không cần thông báo trước. Phiên bản mới nhất và có giá trị pháp lý nhất luôn là phiên bản được công bố chính thức trên kho lưu trữ [`axioledger/axioledger`](https://github.com/axioledger/axioledger).
+Đội ngũ phát triển AXIOLEDGER bảo lưu quyền cập nhật, sửa đổi, hoặc thay thế bất kỳ phần nào của tài liệu này mà không cần thông báo trước. Phiên bản mới nhất và có giá trị pháp lý nhất luôn là phiên bản được công bố chính thức trên kho lưu trữ [`wikialisalabs/axioledger`](https://github.com/wikialisalabs/axioledger).
 
 ### 12.6. Sở hữu Trí tuệ
 
@@ -1118,7 +1118,7 @@ Việc mua, bán, sở hữu, hoặc sử dụng token $AXQ và các token trong
 
 ### 12.5. Thay đổi Nội dung
 
-Đội ngũ phát triển AXIOLEDGER bảo lưu quyền cập nhật, sửa đổi, hoặc thay thế bất kỳ phần nào của tài liệu này mà không cần thông báo trước. Phiên bản mới nhất và có giá trị pháp lý nhất luôn là phiên bản được công bố chính thức trên kho lưu trữ [`axioledger/axioledger`](https://github.com/axioledger/axioledger).
+Đội ngũ phát triển AXIOLEDGER bảo lưu quyền cập nhật, sửa đổi, hoặc thay thế bất kỳ phần nào của tài liệu này mà không cần thông báo trước. Phiên bản mới nhất và có giá trị pháp lý nhất luôn là phiên bản được công bố chính thức trên kho lưu trữ [`wikialisalabs/axioledger`](https://github.com/wikialisalabs/axioledger).
 
 ### 12.6. Sở hữu Trí tuệ
 

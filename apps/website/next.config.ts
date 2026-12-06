@@ -4,7 +4,7 @@ import type { NextConfig } from 'next';
  * AXIOLEDGER Website — Next.js config
  *
  * output: 'export'  →  generates fully static HTML/CSS/JS in ./out/
- * basePath          →  required for GitHub Pages at wikialisa.github.io/axioledger/
+ * basePath          →  required for GitHub Pages at wikialisalabs.github.io/axioledger/
  *                      Set NEXT_PUBLIC_BASE_PATH env var to override (e.g. for custom domain).
  * trailingSlash     →  ensures each route becomes index.html in its own directory.
  *                      Required for GitHub Pages static hosting.

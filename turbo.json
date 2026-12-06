@@ -6,6 +6,7 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": [
+        "$TURBO_DEFAULT$",
         "src/**", "contracts/**", "*.ts", "*.json", "!**/*.test.*",
         "tokens/**", "scripts/build-tokens.js", "scripts/generate-sprite.cjs"
       ],
@@ -17,19 +18,19 @@
 
     "test": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "test/**", "contracts/**"],
+      "inputs": ["$TURBO_DEFAULT$", "src/**", "test/**", "contracts/**"],
       "outputs": ["coverage/**"],
       "cache": false
     },
 
     "lint": {
-      "inputs": ["src/**", "*.ts", ".eslintrc*", "eslint.config.*"],
+      "inputs": ["$TURBO_DEFAULT$", "src/**", "*.ts", ".eslintrc*", "eslint.config.*"],
       "outputs": []
     },
 
     "typecheck": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "tokens/**", "tsconfig*.json"],
+      "inputs": ["$TURBO_DEFAULT$", "src/**", "tokens/**", "tsconfig*.json"],
       "outputs": []
     },
 

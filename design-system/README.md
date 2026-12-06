@@ -1,6 +1,6 @@
 # @axioledger/axio-design-system
 
-**Phiên bản:** `6.0.0` — Unified v6 (Single Source of Truth)  
+**Phiên bản:** `6.0.0` — Unified v6 (canonical AXIOLEDGER design system)<br>
 **Giấy phép:** MIT  
 **Registry:** `https://registry.npmjs.org` (`@axioledger/*`, public)
 
@@ -8,18 +8,20 @@
 
 ## Tổng quan
 
-AXIO Design System là thư viện UI/UX duy nhất phục vụ toàn bộ hệ sinh thái Axioledger:
+AXIO Design System là nguồn chuẩn cho design token và component dùng chung của các
+ứng dụng AXIOLEDGER mới hoặc đã chuyển đổi. Một số ứng dụng hiện hữu vẫn dùng
+`packages/ui-kit`, thư viện AXVN độc lập; package đó chưa re-export từ design system này.
 
 | App / Package | Trạng thái |
 |---|---|
 | `apps/axiopass-wallet` | ✅ Sử dụng v6 |
 | `apps/axq-governance-ui` | ✅ Sử dụng v6 |
 | `packages/axq-sdk` | ✅ Không phụ thuộc CSS |
-| `packages/axio-design-system` | ❌ **Đã xóa** — thay bằng `design-system/` |
-| `/root/design-system` (veraciphers) | ❌ **Đã xóa** — thay bằng `design-system/` |
+| Các app đang phụ thuộc `packages/ui-kit` | ⚠️ Legacy AXVN UI; migration chưa hoàn tất |
 
-> **Quy tắc bất biến:** Mọi thành phần UI trong monorepo CHỈ được import từ `@axioledger/axio-design-system`.  
-> Mọi giá trị màu sắc trong component source phải dùng CSS variable — không được hardcode hex.
+> UI AXIOLEDGER mới nên import từ `@axioledger/axio-design-system`. Không xóa hay
+> thay thế `packages/ui-kit` trước khi migrate các app còn dùng package đó.
+> Trong design system này, giá trị màu sắc nên dùng CSS variable thay vì hardcode hex.
 
 ---
 

@@ -3,7 +3,7 @@
  * VPX Node SDK — connect & authenticate with Validator nodes
  *
  * AXIOLEDGER Genesis Pact Edition
- * https://github.com/axioledger/axioledger
+ * https://github.com/wikialisalabs/axioledger
  */
 
 export const VERSION = "0.1.0";

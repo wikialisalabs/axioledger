@@ -3,7 +3,7 @@
  * ZK-DID identity resolver — anonymous on-chain identity
  *
  * AXIOLEDGER Genesis Pact Edition
- * https://github.com/axioledger/axioledger
+ * https://github.com/wikialisalabs/axioledger
  */
 
 export const VERSION = "0.1.0";
