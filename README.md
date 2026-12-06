@@ -254,20 +254,34 @@ as-is and remains the source for its existing legal authorship claims.
 
 ---
 
-## 🧱 Dependency Graph (Kernel → Domain → Apps)
+## 🧱 Dependency Graph (Kernel → Packages → Consumers)
 
 ```mermaid
-graph LR
+flowchart LR
   subgraph L0["Layer 0 — Kernel (libraries/)"]
-    core["core\ntslib·lodash"]
-    valid["validation\nzod"]
-    net["network\naxios·zod"]
-    ui["ui-runtime\nreact"]
-    srv["server-runtime\nexpress·helmet"]
-    cli["cli-engine\ncommander·chalk"]
+    core["core<br/>tslib · lodash"]
+    valid["validation<br/>zod"]
+    net["network<br/>axios · zod"]
+    ui["ui-runtime<br/>React"]
+    srv["server-runtime<br/>Express · Helmet"]
+    cli["cli-engine<br/>commander · chalk"]
   end
 
   subgraph L1["Layer 1 — Domain Packages (packages/)"]
+    types["project-types"]
+    config["project-config"]
+    db["project-db"]
+    coreSdk["core-sdk"]
+    contracts["project-contracts"]
+    merchantSdk["merchant-sdk"]
+    swiftAdapter["swift-adapter"]
+    sdkInternal["sdk-internal"]
+    swiftSdk["sdk-swift"]
+    swiftInternal["swift-sdk-internal"]
+    uiKit["ui-kit (legacy)"]
+    axqSdk["axq-sdk"]
+    otherProtocolSdk["evm-interop · ans-resolver<br/>zkp-crypto-lib"]
+
     frontend --> ui
     frontend --> net
     backend  --> srv
@@ -283,19 +297,69 @@ graph LR
     mobile  --> net
     frameworks --> core
     frameworks --> valid
+    docs["docs"] --> frontend
+    docs --> cli
+    testing["testing"] --> core
+    testing --> srv
+    css["css"] --> frontend
+
+    db --> types
+    coreSdk --> types
+    coreSdk --> config
+    contracts --> types
+    contracts --> config
+    merchantSdk --> types
+    merchantSdk --> config
+    swiftAdapter --> types
+    swiftAdapter --> config
+    sdkInternal --> types
+    sdkInternal --> config
+    sdkInternal --> swiftAdapter
+    swiftInternal --> types
+    swiftInternal --> config
   end
 
-  subgraph L2["Layer 2 — Design System"]
+  subgraph L2["Layer 2 — Design System (design-system/)"]
     ds["design-system"]
   end
 
-  subgraph L3["Layer 3 — Apps (apps/)"]
-    apps["apps/*"]
-    apps --> frontend
-    apps --> backend
-    apps --> ds
+  subgraph L3["Layer 3 — Consumers & Deployables"]
+    modernApps["axiopass-wallet · axq-governance-ui"]
+    shell["apps/shell"]
+    legacyApps["Apps using legacy shared packages"]
+    otherApps["Other apps"]
+    services["services/*"]
+    nodes["core-nodes/*"]
+    onchain["smart-contracts/* · programs/*"]
+
+    modernApps --> ds
+    modernApps --> axqSdk
+    shell --> ds
+    legacyApps --> uiKit
+    legacyApps --> coreSdk
+    legacyApps --> contracts
+    legacyApps --> swiftSdk
+    legacyApps --> sdkInternal
+    legacyApps --> merchantSdk
+    legacyApps --> types
+    legacyApps --> config
+    services --> db
+    services --> types
+    services --> config
+    services --> coreSdk
+    services --> swiftAdapter
   end
 ```
+
+Solid arrows represent declared `workspace:*` dependencies in package manifests;
+for grouped app and service nodes they show the union of dependencies, not that
+every member uses every package. The design system declares React as a peer
+dependency, not `ui-runtime`; its consuming apps declare the design-system
+dependency directly. `services/`, `core-nodes/`, `smart-contracts/`, and
+`programs/` are deployable/runtime or on-chain areas, not all connected by
+workspace package edges: their API, RPC, and chain interactions are outside this
+build-dependency graph. Turbo's `^build` follows the declared package dependency
+graph.
 
 ---
 
