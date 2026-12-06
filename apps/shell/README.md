@@ -17,6 +17,10 @@ variable to override a product URL. The digital-twin-engine package is a
 simulation daemon without a browser UI, so it has no default launcher URL; set
 `NEXT_PUBLIC_APP_DIGITAL_TWIN_URL` only when a dashboard is available.
 `NEXT_PUBLIC_APP_SHELL_URL` is not used; the shell itself runs on port 3021.
+When Codespaces forwarding environment variables are available, the registry
+uses the corresponding forwarded URL per app port. For production deployments,
+set `NEXT_PUBLIC_OS_SHELL_ORIGIN` in the wallet and governance apps to allow
+their CSP to frame only the Shell origin; it must be present at image/build time.
 Each app also has a `/os/<app-id>` Shell route that embeds its configured URL
 in a sandboxed iframe. Same-origin targets open separately to keep them isolated;
 applications that disallow framing with their response headers must use the

@@ -5,12 +5,34 @@ import type { NextConfig } from 'next';
  *
  * CSP differences from axiopass-wallet:
  *  - No PublicKeyCredential in Permissions-Policy (no passkey on governance UI)
- *  - frame-ancestors: none (governance should never be embedded)
+ *  - frame-ancestors: self and the configured wikialisalabs OS origin only
  *  - connect-src includes governance-specific API origins
  */
 
 const isLocalnet = process.env.NEXT_PUBLIC_NETWORK === 'localnet';
 const isDev      = process.env.NODE_ENV === 'development';
+const codespaceName = process.env.CODESPACE_NAME;
+const forwardingDomain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN?.replace(/^\.+/, '');
+const shellOriginValue = process.env.NEXT_PUBLIC_OS_SHELL_ORIGIN
+  || (isDev && codespaceName && forwardingDomain
+    ? `https://${codespaceName}-3021.${forwardingDomain}`
+    : undefined);
+
+function getShellOrigin(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const url = new URL(value);
+  if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.username || url.password) {
+    throw new Error('NEXT_PUBLIC_OS_SHELL_ORIGIN must be an HTTP(S) origin');
+  }
+  return url.origin;
+}
+
+const shellOrigin = getShellOrigin(shellOriginValue);
+const shellFrameAncestors = [
+  "'self'",
+  ...(isDev ? ['http://localhost:3021', 'http://127.0.0.1:3021'] : []),
+  ...(shellOrigin ? [shellOrigin] : []),
+];
 
 const AXIO_RPC_ORIGINS = [
   'https://rpc.axqprotocol.axq',
@@ -35,7 +57,7 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
                    'wss://eth-sepolia.g.alchemy.com'],
   'worker-src':    ["'self'", 'blob:'],
   'child-src':     ["'self'", 'blob:'],
-  'frame-ancestors': ["'none'"],
+  'frame-ancestors': shellFrameAncestors,
   'base-uri':      ["'self'"],
   'form-action':   ["'self'"],
   'upgrade-insecure-requests': isDev ? [] : [''],
@@ -51,7 +73,6 @@ function buildCSP(directives: Record<string, string[]>): string {
 const SECURITY_HEADERS = [
   { key: 'Content-Security-Policy',      value: buildCSP(CSP_DIRECTIVES) },
   { key: 'Strict-Transport-Security',    value: 'max-age=63072000; includeSubDomains; preload' },
-  { key: 'X-Frame-Options',              value: 'DENY' },
   { key: 'X-Content-Type-Options',       value: 'nosniff' },
   { key: 'Referrer-Policy',              value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy',           value: 'camera=(), microphone=(), geolocation=()' },

@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 jobs:
-  localnet-e2e:
-    name: Playwright and Jest E2E (Foundry localnet)
+  playwright-e2e:
+    name: Playwright E2E (Foundry localnet)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -44,9 +44,6 @@ jobs:
       - name: Run Playwright E2E
         run: pnpm test:e2e:pw
 
-      - name: Run Jest localnet E2E
-        run: pnpm test:e2e
-
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,3 +52,30 @@ jobs:
           path: tests/e2e/playwright/reports/
           if-no-files-found: ignore
           retention-days: 7
+
+  jest-localnet-e2e:
+    name: Jest E2E (Foundry localnet)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Install locked workspace
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN || 'dummy' }}
+
+      - name: Start and deploy localnet
+        run: pnpm localnet
+
+      - name: Run Jest localnet E2E
+        run: pnpm test:e2e

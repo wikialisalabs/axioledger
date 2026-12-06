@@ -7,7 +7,7 @@ import type { NextConfig } from 'next';
  *  - Content Security Policy (CSP): restricts scripts, styles, connect-src
  *    to known AXIOLEDGER domains + Anvil localnet.
  *  - Strict-Transport-Security (HSTS): 2 year max-age
- *  - X-Frame-Options: DENY (clickjacking)
+ *  - frame-ancestors: self and the configured wikialisalabs OS origin only
  *  - X-Content-Type-Options: nosniff
  *  - Referrer-Policy: strict-origin-when-cross-origin
  *  - Permissions-Policy: camera, microphone, geolocation restricted
@@ -19,6 +19,28 @@ import type { NextConfig } from 'next';
 
 const isLocalnet = process.env.NEXT_PUBLIC_NETWORK === 'localnet';
 const isDev      = process.env.NODE_ENV === 'development';
+const codespaceName = process.env.CODESPACE_NAME;
+const forwardingDomain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN?.replace(/^\.+/, '');
+const shellOriginValue = process.env.NEXT_PUBLIC_OS_SHELL_ORIGIN
+  || (isDev && codespaceName && forwardingDomain
+    ? `https://${codespaceName}-3021.${forwardingDomain}`
+    : undefined);
+
+function getShellOrigin(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const url = new URL(value);
+  if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.username || url.password) {
+    throw new Error('NEXT_PUBLIC_OS_SHELL_ORIGIN must be an HTTP(S) origin');
+  }
+  return url.origin;
+}
+
+const shellOrigin = getShellOrigin(shellOriginValue);
+const shellFrameAncestors = [
+  "'self'",
+  ...(isDev ? ['http://localhost:3021', 'http://127.0.0.1:3021'] : []),
+  ...(shellOrigin ? [shellOrigin] : []),
+];
 
 const AXIO_RPC_ORIGINS = [
   'https://rpc.axqprotocol.axq',
@@ -49,7 +71,7 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
   ],
   'worker-src':         ["'self'", 'blob:'],
   'child-src':          ["'self'", 'blob:'],
-  'frame-ancestors':    ["'none'"],         // deny iframe embedding
+  'frame-ancestors':    shellFrameAncestors,
   'base-uri':           ["'self'"],
   'form-action':        ["'self'"],
   'upgrade-insecure-requests': isDev ? [] : [''],
@@ -73,10 +95,6 @@ const SECURITY_HEADERS = [
   {
     key:   'Strict-Transport-Security',
     value: 'max-age=63072000; includeSubDomains; preload',
-  },
-  {
-    key:   'X-Frame-Options',
-    value: 'DENY',
   },
   {
     key:   'X-Content-Type-Options',
